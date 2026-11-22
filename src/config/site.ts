@@ -108,7 +108,12 @@ export const PEOPLE: { board: Person[]; staff: Person[] } = {
   staff: [{ name: 'Amber Weir', title: 'Reservation Specialist' }],
 };
 
-export const CREDIT = { label: 'Website by Luke Erickson', href: 'https://lukeerickson.com' };
+export const CREDIT = {
+  label: 'Website by Luke Erickson',
+  href: 'https://lukeerickson.com',
+  // Owner's request, 2026-11-21: the credit reads "Website by Luke Erickson via The Website Grant".
+  via: { label: 'The Website Grant', href: 'https://thewebsitegrant.com' },
+};
 
 export type NavLink = { label: string; href: string };
 export type FooterColumn = { title: string; links: NavLink[] };

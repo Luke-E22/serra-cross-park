@@ -180,3 +180,10 @@ Built in site code from the tokens, not ported from the design system. Listed so
 - **Why:** board members found the display face hard to read at small sizes (2026-11-04): card and step titles, eyebrows, buttons, the menu, form labels and the calendar. Luke asked to keep it for major headings and pair a complementary face for the rest. Jost, a geometric sans in the 1920s spirit of Futura, was picked over Josefin Sans (smaller lowercase, harder to read) and EB Garamond small caps (too close to the body text) in a side-by-side comparison.
 - **Component:** none in `src/components/ds/`; every component keeps its class names and picks up the new face through them.
 - **Re-apply:** nothing to re-apply in the components. On a snapshot refresh, keep the "Subheads" block in `site.css` after the bundle and tokens load. If the refreshed design system adopts its own subhead face, or the licensed Strong Glasgow reads well small, delete the block, the Jost `@font-face` rules and the preload, and `public/fonts/jost/`.
+
+### 2026-11-21: SiteFooter credit `via`
+
+- **What:** `FooterCredit` takes an optional `via?: { label: string; href: string }`. When it is set, the credit paragraph reads "<credit link> via <via link>": the text " via " and a second `<a href={credit.via.href}>{credit.via.label}</a>` follow the first link inside the same `<p>`. Without `via` the markup is identical to the 2026-10-09 credit.
+- **Why:** the owner asked for the credit to name The Website Grant: "Website by Luke Erickson via The Website Grant", the second name linking to https://thewebsitegrant.com. `CREDIT.via` in `src/config/site.ts` carries it. Both links take the existing `.sc-footer a` style.
+- **Component:** `SiteFooter`.
+- **Re-apply:** change the `FooterCredit` interface to `{ label: string; href: string; via?: { label: string; href: string } }`, and in the credit line put `{credit.via && <> via <a href={credit.via.href}>{credit.via.label}</a></>}` right after `{credit.label}</a>`, inside the same `<p>`.

@@ -661,7 +661,7 @@ export function Notice({ tone = 'info', title, icon, children }: NoticeProps) {
 
 /* ------------------------------------------------------------ SiteFooter */
 export interface FooterColumn { title: string; links: NavLink[] }
-export interface FooterCredit { label: string; href: string }
+export interface FooterCredit { label: string; href: string; via?: { label: string; href: string } }
 export interface SiteFooterProps { columns?: FooterColumn[]; ein?: string; email?: string; location?: string; year?: number; facebookHref?: string; instagramHref?: string; credit?: FooterCredit }
 const DEFAULT_COLUMNS: FooterColumn[] = [
   { title: 'Explore', links: [{ label: 'Weddings', href: '#weddings' }, { label: 'History', href: '#history' }, { label: 'Visit', href: '#visit' }, { label: 'FAQ', href: '#faq' }] },
@@ -696,7 +696,7 @@ export function SiteFooter({ columns = DEFAULT_COLUMNS, ein = '20-8615264', emai
           <Ornament tone="paper" size={18} />
           <p>Serra Cross Conservancy is a 501(c)(3) nonprofit. Tax ID {ein}.</p>
           <p>© {year} Serra Cross Conservancy</p>
-          {credit && <p><a href={credit.href}>{credit.label}</a></p>}
+          {credit && <p><a href={credit.href}>{credit.label}</a>{credit.via && <> via <a href={credit.via.href}>{credit.via.label}</a></>}</p>}
         </div>
       </div>
     </footer>
