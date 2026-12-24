@@ -187,3 +187,10 @@ Built in site code from the tokens, not ported from the design system. Listed so
 - **Why:** the owner asked for the credit to name The Website Grant: "Website by Luke Erickson via The Website Grant", the second name linking to https://thewebsitegrant.com. `CREDIT.via` in `src/config/site.ts` carries it. Both links take the existing `.sc-footer a` style.
 - **Component:** `SiteFooter`.
 - **Re-apply:** change the `FooterCredit` interface to `{ label: string; href: string; via?: { label: string; href: string } }`, and in the credit line put `{credit.via && <> via <a href={credit.via.href}>{credit.via.label}</a></>}` right after `{credit.label}</a>`, inside the same `<p>`.
+
+### 2026-12-24: SiteFooter `instagramLabel`
+
+- **What:** an optional `instagramLabel?: string` on `SiteFooterProps`. The footer's Instagram link shows it in place of the word "Instagram"; without it the markup is identical to before.
+- **Why:** the owner asked for clear pointers to the park's Instagram account, so the footer shows the handle, `@serracrosspark` (`SITE.instagramHandle`), next to the Instagram icon.
+- **Component:** `SiteFooter`.
+- **Re-apply:** add `; instagramLabel?: string` after `instagramHref?: string` in `SiteFooterProps`, add `, instagramLabel` after `instagramHref` in the destructured props, and change the link text `Instagram` to `{instagramLabel || 'Instagram'}`.

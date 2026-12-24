@@ -124,7 +124,9 @@ astro-static-slot { display: contents; }
    photo stretches across so the final row is full too. The link row sits under it. */
 .site-strip__more {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
+  gap: var(--space-3);
   margin-top: var(--space-6);
 }
 @media (max-width: 720px) {

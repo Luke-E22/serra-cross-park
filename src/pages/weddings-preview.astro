@@ -2,7 +2,7 @@
 import '../styles/pages/weddings.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Button, FactGrid, FAQList, Gallery, Ornament, SectionHeading, SignPanel, Steps, type GalleryImage } from '../components/ds';
-import { BOOKING, PRAISE } from '../config/site';
+import { BOOKING, PRAISE, SITE } from '../config/site';
 import { FAQ, type FAQEntry } from '../content/faq';
 import { PHOTOS } from '../content/photos';
 import type { PhotoKey } from '../content/photos';
@@ -301,6 +301,7 @@ const gallery = await Promise.all([
       <Gallery images={gallery} />
       <div class="weddings-gallery__more">
         <Button variant="secondary" href="/gallery/" icon="arrow-right">See the gallery</Button>
+        <Button variant="secondary" href={SITE.instagram} icon="instagram" iconPosition="start">Follow {SITE.instagramHandle}</Button>
       </div>
     </div>
   </section>

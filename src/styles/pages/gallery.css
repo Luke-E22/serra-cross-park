@@ -52,6 +52,11 @@
   .gallery-more .sc-btn { width: 100%; }
 }
 
+/* The closing pointer to the park's Instagram account. Full width on a phone, like the other buttons. */
+@media (max-width: 640px) {
+  .gallery-follow .sc-btn { width: 100%; }
+}
+
 /* ------------------------------------------------------------ lightbox */
 /* The dialog fills the viewport on navy, square-cornered, with no border or shadow.
    Its backdrop is navy too, so nothing of the page shows through. */

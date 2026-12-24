@@ -12,6 +12,8 @@ export const SITE = {
   geo: { lat: 34.2846018, lng: -119.2962133 },
   facebook: 'https://www.facebook.com/groups/222411215009',
   instagram: 'https://www.instagram.com/serracrosspark/',
+  // Shown wherever the site points to Instagram, so people can find the account by name (owner, 2026-12-24).
+  instagramHandle: '@serracrosspark',
 };
 
 export const BOOKING = {

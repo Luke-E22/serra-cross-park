@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero';
 import GalleryLightbox, { type LightboxImage } from '../components/GalleryLightbox';
 import { Button, SectionHeading } from '../components/ds';
+import { SITE } from '../config/site';
 import { PHOTOS, type Photo, type PhotoKey, type PhotoUse } from '../content/photos';
 import { ogImage, picture } from '../lib/images';
 
@@ -179,6 +180,21 @@ const og = await ogImage(coastlineSalvia);
       </div>
       <div class="gallery-mosaic">
         <GalleryLightbox client:idle images={park} label="The park" />
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section" id="instagram">
+    <div class="sc-container">
+      <div class="site-section__head">
+        <SectionHeading
+          eyebrow="Instagram"
+          title="Follow the park"
+          intro={`Serra Cross Park is on Instagram at ${SITE.instagramHandle}.`}
+        />
+      </div>
+      <div class="gallery-follow">
+        <Button variant="secondary" href={SITE.instagram} icon="instagram" iconPosition="start">Follow {SITE.instagramHandle}</Button>
       </div>
     </div>
   </section>
